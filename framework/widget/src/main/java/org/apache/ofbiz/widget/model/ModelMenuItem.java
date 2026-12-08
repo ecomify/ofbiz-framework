@@ -278,12 +278,21 @@ public class ModelMenuItem extends ModelWidget {
         } else {
             this.position = existingMenuItem.position;
         }
+        if (UtilValidate.isNotEmpty(overrideMenuItem.condition)) {
+            this.condition = overrideMenuItem.condition;
+        } else {
+            this.condition = existingMenuItem.condition;
+        }
+        if (UtilValidate.isNotEmpty(overrideMenuItem.link)) {
+            this.link = new MenuLink(overrideMenuItem.link, this);
+        } else {
+            this.link = existingMenuItem.link;
+        }
         this.actions = existingMenuItem.actions;
         this.align = existingMenuItem.align;
         this.alignStyle = existingMenuItem.alignStyle;
         this.associatedContentId = existingMenuItem.associatedContentId;
         this.cellWidth = existingMenuItem.cellWidth;
-        this.condition = existingMenuItem.condition;
         this.disabledTitleStyle = existingMenuItem.disabledTitleStyle;
         this.disableIfEmpty = existingMenuItem.disableIfEmpty;
         this.hideIfSelected = existingMenuItem.hideIfSelected;
@@ -291,7 +300,6 @@ public class ModelMenuItem extends ModelWidget {
         this.parentMenuItem = existingMenuItem.parentMenuItem;
         this.subMenu = existingMenuItem.subMenu;
         this.tooltipStyle = existingMenuItem.tooltipStyle;
-        this.link = existingMenuItem.link;
     }
 
     @Override
